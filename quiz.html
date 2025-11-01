@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Romântico</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #ffe6f0;
+text-align: center;
+padding: 50px;
+}
+button {
+padding: 10px 20px;
+margin: 10px;
+font-size: 16px;
+cursor: pointer;
+background-color: #ff99cc;
+border: none;
+border-radius: 8px;
+color: white;
+}
+#resultado {
+font-size: 20px;
+margin-top: 30px;
+color: #ff0066;
+}
+</style>
+</head>
+<body>
+<h1>Quiz para Minha Namorada 💖</h1>
+<div id="pergunta"></div>
+<div id="botoes"></div>
+<div id="resultado"></div>
+
+<script>
+const perguntas = [
+{
+pergunta: "Qual é meu apelido fofo pra você?",
+respostas: ["Docinho", "Amorzinho", "Princesa", "Fofinha"],
+correta: 1
+},
+{
+pergunta: "Qual é minha cor favorita?",
+respostas: ["Azul", "Rosa", "Verde", "Preto"],
+correta: 0
+},
+{
+pergunta: "O que eu mais gosto de fazer com você?",
+respostas: ["Assistir filmes", "Conversar", "Passear", "Todas acima"],
+correta: 3
+}
+];
+
+let indice = 0;
+let pontuacao = 0;
+
+function mostrarPergunta() {
+if (indice >= perguntas.length) {
+document.getElementById("pergunta").innerHTML = "";
+document.getElementById("botoes").innerHTML = "";
+document.getElementById("resultado").innerHTML = "Parabéns! 💖 Você completou o quiz! Eu te amo demais! 😘";
+return;
+}
+
+const p = perguntas[indice];
+document.getElementById("pergunta").innerHTML = p.pergunta;
+const botoesDiv = document.getElementById("botoes");
+botoesDiv.innerHTML = "";
+
+p.respostas.forEach((resposta, i) => {
+const btn = document.createElement("button");
+btn.textContent = resposta;
+btn.onclick = () => {
+if (i === p.correta) {
+pontuacao++;
+}
+indice++;
+mostrarPergunta();
+};
+botoesDiv.appendChild(btn);
+});
+}
+
+mostrarPergunta();
+</script>
+</body>
+</html>
